@@ -1,0 +1,112 @@
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  email     String   @unique
+  password  String   // Hashed password for admin login
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Project {
+  id             String    @id @default(auto()) @map("_id") @db.ObjectId
+  title          String
+  slug           String    @unique
+  category       String    // ERP, SaaS, Healthcare, E-Commerce, Business, Dashboard
+  description    String
+  challenge      String
+  solution       String
+  results        String
+  thumbnail      String    // Cloudinary URL
+  screenshots    String[]  // Array of Cloudinary URLs
+  techStack      String[]
+  liveUrl        String?
+  githubUrl      String?
+  featured       Boolean   @default(false)
+  seoTitle       String?
+  seoDescription String?
+  seoKeywords    String[]
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+}
+
+model Lead {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  name      String
+  email     String
+  phone     String?
+  subject   String
+  message   String
+  status    String   @default("NEW") // NEW, CONTACTED, PROPOSAL_SENT, CONVERTED, CLOSED
+  notes     String[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Blog {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  title          String
+  slug           String   @unique
+  content        String   // Rich Text or MD format
+  excerpt        String
+  featuredImage  String?
+  category       String
+  tags           String[]
+  status         String   @default("DRAFT") // DRAFT, PUBLISHED
+  seoTitle       String?
+  seoDescription String?
+  seoKeywords    String[]
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Testimonial {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  name      String
+  company   String
+  role      String
+  content   String
+  avatar    String?  // Cloudinary URL
+  featured  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Resume {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  fileUrl       String   // Cloudinary URL
+  version       String   // e.g. "June 2026"
+  downloadCount Int      @default(0)
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model AnalyticsStat {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  date          DateTime @default(now()) // Daily resolution
+  visitors      Int      @default(0)
+  pageViews     Int      @default(0)
+  downloads     Int      @default(0) // Resume downloads
+  blogViews     Int      @default(0)
+  projectViews  Int      @default(0)
+  leadSubmits   Int      @default(0)
+}
+
+model PageVisit {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  path      String
+  ipHash    String   // Hashed IP to track unique visitors daily
+  country   String?
+  device    String?
+  referrer  String?
+  timestamp DateTime @default(now())
+}

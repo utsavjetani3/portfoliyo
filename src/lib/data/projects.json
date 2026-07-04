@@ -1,0 +1,78 @@
+[
+  {
+    "id": "mock-project-1",
+    "title": "ShikshaNetra",
+    "slug": "shikshanetra",
+    "category": "School ERP Platform",
+    "description": "A comprehensive, enterprise-grade school management and ERP platform that handles student registration, academic tracking, daily attendance, fee collections, staff administration, and detailed business intelligence analytics.",
+    "challenge": "Managing real-time synchronization between academic schedules, fee structures, and attendance lists for large schools while keeping UI intuitive.",
+    "solution": "Designed a centralized state controller on React and used MongoDB indexed collections to ensure sub-millisecond retrieval of school records.",
+    "results": "Used by school administrations to manage 5000+ student records and reduced manual administrative work by 45%.",
+    "thumbnail": "https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=600&auto=format&fit=crop",
+    "screenshots": [
+      "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?q=80&w=600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?q=80&w=600&auto=format&fit=crop"
+    ],
+    "techStack": [
+      "React.js",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Git",
+      "GitHub"
+    ],
+    "liveUrl": "https://shikshanetra.arpan.studio/",
+    "githubUrl": "https://github.com/utsavjetani3",
+    "featured": true
+  },
+  {
+    "id": "mock-project-2",
+    "title": "Niramaya",
+    "slug": "niramaya",
+    "category": "Healthcare Platform",
+    "description": "A premium, patient-centric healthcare and wellness management platform providing interactive consultations, electronic health records, and dynamic online scheduling.",
+    "challenge": "Providing secure patient profiles and appointment schedules with smooth transitions.",
+    "solution": "Implemented client-side caching using Zustand and built layout transitions with Framer Motion.",
+    "results": "Increased patient booking completions by 30%.",
+    "thumbnail": "/niramaya-thumbnail.png",
+    "screenshots": [
+      "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=600&auto=format&fit=crop"
+    ],
+    "techStack": [
+      "Next.js",
+      "React.js",
+      "Tailwind CSS",
+      "MongoDB",
+      "Framer Motion",
+      "Vercel"
+    ],
+    "liveUrl": "https://niramaya-flame.vercel.app",
+    "githubUrl": "https://github.com/utsavjetani3",
+    "featured": true
+  },
+  {
+    "id": "mock-project-3",
+    "title": "Skov Fashion",
+    "slug": "skov-fashion",
+    "category": "E-Commerce",
+    "description": "A high-end, premium responsive showcase website for a global fashion brand, optimized for fast loads and luxury design aesthetics.",
+    "challenge": "Displaying heavy, high-resolution lifestyle images dynamically without slowing down mobile page loads.",
+    "solution": "Implemented Next.js Image component optimization with placeholder blur effects and custom CSS animations.",
+    "results": "Achieved Lighthouse performance rating of 98 on desktop and 95 on mobile devices.",
+    "thumbnail": "https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=600&auto=format&fit=crop",
+    "screenshots": [
+      "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=600&auto=format&fit=crop"
+    ],
+    "techStack": [
+      "Next.js",
+      "React.js",
+      "Tailwind CSS",
+      "Vercel",
+      "HTML5",
+      "CSS3"
+    ],
+    "liveUrl": "https://skovfashion.com",
+    "githubUrl": "https://github.com/utsavjetani3",
+    "featured": true
+  }
+]
