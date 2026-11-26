@@ -84,7 +84,7 @@ export function ContactSection() {
   ];
 
   return (
-    <section id="contact" className="py-20 px-6 sm:px-8 max-w-6xl mx-auto select-none border-t border-border/40">
+    <section id="contact" className="py-10 px-6 sm:px-8 max-w-6xl mx-auto select-none border-t border-border/40">
       <div className="space-y-12">
         {/* Header */}
         <div className="text-center space-y-2">

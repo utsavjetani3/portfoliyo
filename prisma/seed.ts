@@ -29,6 +29,27 @@ async function main() {
   // 3. Create Case Study Projects
   const projects = [
     {
+      title: "Chaitanya Tuition Classes",
+      slug: "chaitanya-tuition-classes",
+      category: "School ERP Platform",
+      description: "A comprehensive, high-performance coaching institute web application for GSEB and CBSE students, offering course exploration, toppers showcase, admission enquiry processing, and administrative controls.",
+      challenge: "Providing students and parents with quick mobile access to detailed course curricula, faculty information, and a seamless demo booking experience.",
+      solution: "Built a responsive modern web app using Next.js and Tailwind CSS with glassmorphic aesthetics, instant enquiry forms, and dynamic content delivery.",
+      results: "Enhanced student engagement, streamlined class enquiries by 40%, and established a strong digital presence.",
+      thumbnail: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800&auto=format&fit=crop",
+      screenshots: [
+        "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&w=800&auto=format&fit=crop",
+      ],
+      techStack: ["Next.js", "React.js", "Tailwind CSS", "TypeScript", "Vercel"],
+      liveUrl: "https://tutiondemo-frontend.vercel.app/",
+      githubUrl: "https://github.com/utsavjetani3",
+      featured: true,
+      seoTitle: "Chaitanya Tuition Classes | Quality Coaching GSEB/CBSE",
+      seoDescription: "Welcome to Chaitanya Classes. NIT graduate-guided mentoring program for class 8th to 12th in science and commerce streams.",
+      seoKeywords: ["Tuition", "Coaching", "Education Platform", "Next.js", "React", "Tailwind CSS"],
+    },
+    {
       title: "ShikshaNetra",
       slug: "shikshanetra",
       category: "School ERP Platform",

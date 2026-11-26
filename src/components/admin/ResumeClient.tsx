@@ -13,7 +13,8 @@ import {
   ExternalLink,
   Loader2,
   RefreshCw,
-  Info
+  Info,
+  Upload
 } from "lucide-react";
 import { z } from "zod";
 
@@ -30,11 +31,13 @@ interface SerializedResume {
 
 export function ResumeClient({ initialResume }: { initialResume: SerializedResume | null }) {
   const [loading, setLoading] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const { addToast } = useAppState();
 
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors },
   } = useForm<ResumeFormValues>({
     resolver: zodResolver(resumeSchema),
@@ -44,6 +47,39 @@ export function ResumeClient({ initialResume }: { initialResume: SerializedResum
       active: true,
     },
   });
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (file.type !== "application/pdf" && !file.name.endsWith(".pdf")) {
+      addToast("Please upload a PDF file only.", "error");
+      return;
+    }
+
+    setUploading(true);
+    const formData = new FormData();
+    formData.append("file", file);
+
+    try {
+      const res = await fetch("/api/resume/upload", {
+        method: "POST",
+        body: formData,
+      });
+
+      const result = await res.json();
+      if (res.ok && result.success) {
+        setValue("fileUrl", result.url);
+        addToast("PDF uploaded successfully! Click 'Update Live Resume' to save changes.", "success");
+      } else {
+        addToast(result.error || "Upload failed.", "error");
+      }
+    } catch (err) {
+      addToast("Network error uploading file.", "error");
+    } finally {
+      setUploading(false);
+    }
+  };
 
   const onSubmit = async (data: ResumeFormValues) => {
     setLoading(true);
@@ -139,6 +175,27 @@ export function ResumeClient({ initialResume }: { initialResume: SerializedResum
                 {...register("version")}
               />
               {errors.version && <p className="text-[10px] text-red-500">{errors.version.message}</p>}
+            </div>
+
+            {/* File Upload */}
+            <div className="space-y-1.5">
+              <label className="text-xs font-semibold text-neutral-700 flex items-center gap-1.5">
+                <Upload className="w-3.5 h-3.5 text-indigo-600" />
+                <span>Upload Local PDF Resume</span>
+              </label>
+              <div className="flex items-center gap-2">
+                <input
+                  type="file"
+                  accept=".pdf"
+                  disabled={uploading || loading}
+                  onChange={handleFileUpload}
+                  className="w-full bg-neutral-50 border border-neutral-200 rounded-xl py-2 px-3 text-xs text-neutral-800 file:mr-2.5 file:py-1 file:px-2 file:rounded file:border-0 file:text-[10px] file:font-semibold file:bg-indigo-50 file:text-indigo-650 hover:file:bg-indigo-100 file:cursor-pointer disabled:opacity-60"
+                />
+                {uploading && <Loader2 className="w-4 h-4 animate-spin text-indigo-600 shrink-0" />}
+              </div>
+              <p className="text-[10px] text-neutral-500">
+                Directly uploads and overwrites the public PDF resume on your portfolio.
+              </p>
             </div>
 
             {/* File URL */}

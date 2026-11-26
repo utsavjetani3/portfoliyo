@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
-import { db } from "@/lib/db";
+import { db, isDbConnected } from "@/lib/db";
+import { getLocalProjects } from "@/lib/localDb";
 
 export const revalidate = 3600; // Cache sitemap for 1 hour
 
@@ -9,17 +10,34 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 1. Fetch case studies
   let projectEntries: MetadataRoute.Sitemap = [];
   try {
-    const projects = await db.project.findMany({
-      select: { slug: true, updatedAt: true },
-    });
-    projectEntries = projects.map((p) => ({
-      url: `${baseUrl}/#projects`, // In our design, projects reside on the main page grid
-      lastModified: p.updatedAt,
+    if (isDbConnected()) {
+      const projects = await db.project.findMany({
+        select: { slug: true, updatedAt: true },
+      });
+      projectEntries = projects.map((p) => ({
+        url: `${baseUrl}/#projects`,
+        lastModified: p.updatedAt,
+        changeFrequency: "weekly",
+        priority: 0.8,
+      }));
+    } else {
+      const local = getLocalProjects();
+      projectEntries = local.map(() => ({
+        url: `${baseUrl}/#projects`,
+        lastModified: new Date(),
+        changeFrequency: "weekly",
+        priority: 0.8,
+      }));
+    }
+  } catch (e) {
+    // Fallback if query fails
+    const local = getLocalProjects();
+    projectEntries = local.map(() => ({
+      url: `${baseUrl}/#projects`,
+      lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.8,
     }));
-  } catch (e) {
-    console.error("Sitemap projects query failed:", e);
   }
 
   // 3. Main routes

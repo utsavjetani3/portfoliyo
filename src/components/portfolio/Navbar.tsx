@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useAppState } from "@/lib/store";
 import { cn } from "@/lib/utils";
-import { Sun, Moon, Search, Menu, X, Laptop } from "lucide-react";
+import { Sun, Moon, Menu, X, Laptop } from "lucide-react";
 
 export function Navbar() {
   const { theme, toggleTheme, setCommandMenuOpen } = useAppState();
@@ -23,7 +23,6 @@ export function Navbar() {
     { name: "About", href: "#about" },
     { name: "Education", href: "#timeline" },
     { name: "Skills", href: "#skills" },
-    { name: "Services", href: "#services" },
     { name: "Projects", href: "#projects" },
     { name: "Contact", href: "#contact" },
   ];
@@ -31,10 +30,10 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-40 transition-all duration-300 select-none",
+        "fixed top-0 left-0 right-0 z-40 transition-colors duration-300 select-none py-3.5",
         scrolled
-          ? "py-3 bg-background/70 backdrop-blur-md border-b border-border shadow-md"
-          : "py-5 bg-transparent"
+          ? "bg-background/90 backdrop-blur-md shadow-sm"
+          : "bg-transparent"
       )}
     >
       <div className="max-w-7xl w-full mx-auto px-6 sm:px-8 flex items-center justify-between">

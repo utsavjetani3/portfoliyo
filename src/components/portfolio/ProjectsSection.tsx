@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import {
-  Search,
   ExternalLink,
   Github,
   Award,
@@ -33,91 +32,29 @@ interface ProjectItem {
 }
 
 export function ProjectsSection({ projects }: { projects: ProjectItem[] }) {
-  const [search, setSearch] = useState("");
-  const [activeCategory, setActiveCategory] = useState("ALL");
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
-  const categories = [
-    "ALL",
-    "ERP",
-    "Healthcare",
-    "E-Commerce",
-    "Business",
-  ];
-
-  // Map database categories to simplified filters
-  const matchesCategory = (projCat: string, filter: string) => {
-    if (filter === "ALL") return true;
-    const catUpper = projCat.toUpperCase();
-    const filterUpper = filter.toUpperCase();
-    return catUpper.includes(filterUpper) || filterUpper.includes(catUpper);
-  };
-
-  const filteredProjects = projects.filter((p) => {
-    const matchesSearch =
-      p.title.toLowerCase().includes(search.toLowerCase()) ||
-      p.description.toLowerCase().includes(search.toLowerCase()) ||
-      p.techStack.join(" ").toLowerCase().includes(search.toLowerCase());
-
-    const matchesCat = matchesCategory(p.category, activeCategory);
-
-    return matchesSearch && matchesCat;
-  });
-
   return (
-    <section id="projects" className="py-20 px-6 sm:px-8 max-w-6xl mx-auto select-none">
+    <section id="projects" className="py-10 px-6 sm:px-8 max-w-6xl mx-auto select-none">
       <div className="space-y-12">
         {/* Header */}
         <div className="text-center space-y-2">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
-            Case Studies Showcase
+            Projects
           </h2>
           <p className="text-sm text-muted-foreground max-w-md mx-auto">
             Real-world projects and ERP systems designed to deliver measurable business outcomes.
           </p>
         </div>
 
-        {/* Filter Bar */}
-        <div className="flex flex-col sm:flex-row gap-4 justify-between items-stretch sm:items-center bg-[#0a0a0a]/50 p-4 rounded-2xl border border-border/80 shadow-md">
-          {/* Categories */}
-          <div className="flex flex-wrap gap-1.5 order-2 sm:order-1">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={cn(
-                  "py-1.5 px-3 rounded-lg text-xs font-semibold border transition-all cursor-pointer",
-                  activeCategory === cat
-                    ? "bg-primary border-primary text-white"
-                    : "bg-muted/40 border-border text-muted-foreground hover:text-foreground hover:bg-foreground/5"
-                )}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-
-          {/* Search bar */}
-          <div className="relative w-full sm:w-64 order-1 sm:order-2">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500 w-3.5 h-3.5" />
-            <input
-              type="text"
-              placeholder="Search projects by tech, title..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="w-full bg-[#121212]/60 border border-border/60 rounded-xl py-1.5 pl-9 pr-4 text-xs text-foreground placeholder:text-neutral-500 focus:outline-none focus:border-indigo-500/50"
-            />
-          </div>
-        </div>
-
         {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredProjects.length === 0 ? (
+          {projects.length === 0 ? (
             <div className="col-span-full py-16 text-center border border-dashed border-border rounded-2xl bg-muted/5">
-              <p className="text-sm text-muted-foreground">No case studies match your search.</p>
+              <p className="text-sm text-muted-foreground">No case studies found.</p>
             </div>
           ) : (
-            filteredProjects.map((p) => (
+            projects.map((p) => (
               <div
                 key={p.id}
                 onClick={() => setSelectedProject(p)}

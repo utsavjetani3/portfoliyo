@@ -83,7 +83,7 @@ export function Skills() {
   ];
 
   return (
-    <section id="skills" className="py-20 px-6 sm:px-8 max-w-5xl mx-auto select-none">
+    <section id="skills" className="py-10 px-6 sm:px-8 max-w-5xl mx-auto select-none">
       <div className="space-y-12">
         {/* Header */}
         <div className="text-center space-y-2">

@@ -42,7 +42,7 @@ export function Hero({ resumeUrl, resumeVersion }: HeroProps) {
   ];
 
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center pt-28 pb-16 px-6 sm:px-8 select-none">
+    <section className="relative min-h-[85vh] flex items-center justify-center pt-24 pb-10 px-6 sm:px-8 select-none">
       {/* Visual Overlay Orbs */}
       <div className="absolute top-1/4 left-1/3 w-80 h-80 bg-primary/10 rounded-full blur-[90px] animate-pulse-slow pointer-events-none" />
       <div className="absolute bottom-1/3 right-1/4 w-80 h-80 bg-purple-500/10 rounded-full blur-[90px] animate-pulse-slow pointer-events-none" />
@@ -70,7 +70,7 @@ export function Hero({ resumeUrl, resumeVersion }: HeroProps) {
           variants={itemVariants}
           className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-foreground leading-[1.1]"
         >
-          Hi, I'm <span className="bg-gradient-to-r from-primary via-indigo-400 to-purple-500 bg-clip-text text-transparent">Utsav Jetani</span>
+          Hi, I'm <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">Utsav Jetani</span>
         </motion.h1>
 
         {/* Hero Subtitle */}
@@ -123,11 +123,11 @@ export function Hero({ resumeUrl, resumeVersion }: HeroProps) {
           {/* Resume Download Counter CTA */}
           <a
             href="/api/resume/download"
-            target="_blank"
-            className="w-full sm:w-auto flex items-center justify-center gap-2 py-3.5 px-6 bg-neutral-900 hover:bg-neutral-800 border border-white/5 text-neutral-300 hover:text-white font-bold text-sm rounded-xl transition-all hover:-translate-y-0.5 active:translate-y-0"
+            download="Utsav_Jetani_Resume.pdf"
+            className="w-full sm:w-auto flex items-center justify-center gap-2 py-3.5 px-6 bg-foreground hover:bg-foreground/90 text-background font-bold text-sm rounded-xl transition-all shadow-md hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
             title={`Download active resume (Version: ${resumeVersion})`}
           >
-            <Download className="w-4 h-4 text-neutral-400" />
+            <Download className="w-4 h-4" />
             <span>Download Resume</span>
           </a>
         </motion.div>

@@ -20,7 +20,7 @@ interface AppState {
 }
 
 export const useAppState = create<AppState>((set) => ({
-  theme: "dark", // Default dark mode first
+  theme: "light", // Default to clean light mode
   setTheme: (theme) => {
     if (typeof window !== "undefined") {
       localStorage.setItem("theme", theme);

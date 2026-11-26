@@ -79,16 +79,13 @@ export function Services() {
   ];
 
   return (
-    <section id="services" className="py-20 px-6 sm:px-8 max-w-6xl mx-auto select-none">
+    <section id="services" className="py-10 px-6 sm:px-8 max-w-6xl mx-auto select-none">
       <div className="space-y-12">
         {/* Header */}
         <div className="text-center space-y-2">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
             Premium Services
           </h2>
-          <p className="text-sm text-muted-foreground max-w-md mx-auto">
-            Professional development options customized for SaaS startups and local enterprises.
-          </p>
         </div>
 
         {/* Services Grid */}

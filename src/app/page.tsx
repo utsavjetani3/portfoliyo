@@ -5,7 +5,6 @@ import { Hero } from "@/components/portfolio/Hero";
 import { About } from "@/components/portfolio/About";
 import { Timeline } from "@/components/portfolio/Timeline";
 import { Skills } from "@/components/portfolio/Skills";
-import { Services } from "@/components/portfolio/Services";
 import { ProjectsSection } from "@/components/portfolio/ProjectsSection";
 import { ContactSection } from "@/components/portfolio/ContactSection";
 import { Footer } from "@/components/portfolio/Footer";
@@ -67,7 +66,6 @@ export default async function HomePage() {
         <About />
         <Timeline />
         <Skills />
-        <Services />
         <ProjectsSection projects={serializedProjects} />
         <ContactSection />
       </main>
