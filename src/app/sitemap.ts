@@ -5,7 +5,7 @@ import { getLocalProjects } from "@/lib/localDb";
 export const revalidate = 3600; // Cache sitemap for 1 hour
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://utsavjetani.com";
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://utsavportfolio-uj.vercel.app";
 
   // 1. Fetch case studies
   let projectEntries: MetadataRoute.Sitemap = [];
